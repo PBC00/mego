@@ -1,0 +1,888 @@
+*{
+    box-sizing:border-box;
+}
+
+body{
+
+    margin:0;
+    overflow-x:hidden;
+    font-family: "Gideon Roman", serif;
+    font-weight: 400;
+    font-style: normal;
+
+}
+
+.container{
+    width:100%;
+    max-width:500px;
+    margin:auto;
+    padding:20px;
+}
+
+/* =====================
+   QUESTION PAGE
+===================== */
+
+
+.question-page{
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:
+        linear-gradient(
+            rgba(255,182,193,0.45),
+            rgba(255,105,180,0.45)
+        ),
+        url("flowers2.png");
+
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    background-attachment:fixed;
+}
+
+/* Envelope */
+
+.envelope-container{
+
+text-align:center;
+
+margin-top:50px;
+
+}
+
+.photo-frame{
+
+    width:90%;
+    max-width:350px;
+
+    margin:40px auto;
+
+    padding:15px;
+
+    background:white;
+
+    border:8px solid #ff7aa8;
+
+    border-radius:25px;
+
+    position:relative;
+
+    box-shadow:
+    0 0 25px rgba(255,0,100,.3);
+
+}
+
+
+
+.photo-frame img{
+
+    width:100%;
+
+    height:300px;
+
+    object-fit:cover;
+
+    border-radius:15px;
+
+}
+
+
+.envelope{
+
+position:relative;
+
+z-index:10;
+
+width:220px;
+
+height:150px;
+
+background:#ff4d88;
+
+margin:auto;
+
+cursor:pointer;
+
+border-radius:10px;
+
+box-shadow:0 10px 30px rgba(0,0,0,.3);
+
+}
+
+
+
+.flap{
+
+position:absolute;
+
+top:0;
+
+left:0;
+
+width:0;
+
+height:0;
+
+border-left:110px solid transparent;
+
+border-right:110px solid transparent;
+
+border-top:80px solid #ff8fb3;
+
+transform-origin:top;
+
+transition:.8s;
+
+z-index:3;
+
+}
+
+
+
+.paper{
+
+position:absolute;
+
+background:white;
+
+width:170px;
+
+height:120px;
+
+left:25px;
+
+top:20px;
+
+border-radius:10px;
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+font-size:50px;
+
+transition:.8s;
+
+}
+
+
+/* Open animation */
+
+.envelope.open .flap{
+
+transform:rotateX(180deg);
+
+}
+
+
+
+.envelope.open .paper{
+
+transform:translateY(-100px);
+
+}
+
+
+
+/* Letter hidden */
+
+#letter{
+
+display:none;
+
+}
+
+
+
+#letter.show{
+
+display:block;
+
+animation:letterAppear 1s;
+
+}
+
+
+
+
+@keyframes letterAppear{
+
+
+from{
+
+opacity:0;
+
+transform:translateY(100px);
+
+}
+
+
+to{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+
+}
+
+.sparkle{
+
+font-size:50px;
+
+animation:zoomIn 1s infinite alternate;
+
+}
+
+
+/* White box animation */
+
+.love-box{
+
+background:white;
+
+padding:40px;
+
+border-radius:30px;
+
+box-shadow:
+0 0 40px rgba(255,0,100,.5);
+
+
+animation:zoomIn 1s;
+
+
+}
+
+
+
+
+/* Buttons */
+
+button{
+
+transition:.3s;
+
+}
+
+
+
+button:hover{
+
+transform:scale(1.15);
+
+}
+
+
+
+/* No button */
+
+#noBtn{
+
+transition:.2s;
+
+}
+
+
+
+/* =====================
+   LOVE PAGE
+===================== */
+
+.love-photo{
+
+    width:100%;
+
+    height:auto;
+
+    aspect-ratio:1/1;
+
+    object-fit:cover;
+
+    border-radius:20px;
+
+}
+
+
+.music-box{
+
+    margin-top:15px;
+
+}
+
+
+
+audio{
+
+    width:100%;
+
+}
+
+
+.love-page{
+
+    min-height:100vh;
+
+    padding:40px 20px;
+
+    background:
+        linear-gradient(
+            rgba(255,192,203,0.35),
+            rgba(255,20,147,0.35)
+        ),
+        url("rose.jpg");
+
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    background-attachment:fixed;
+}
+
+.love-box,
+.photo-frame,
+.letter{
+
+    background:rgba(255, 255, 255, 0.92);
+
+    backdrop-filter:blur(6px);
+
+    border-radius:25px;
+
+}
+
+
+/* I LOVE YOU animation */
+
+.love-page h1{
+
+
+animation:heartbeat 1.5s infinite;
+
+font-size:50px;
+
+}
+
+
+
+
+/* Images */
+
+
+.photo{
+
+
+width:100%;
+
+height:350px;
+
+object-fit:cover;
+
+border-radius:25px;
+
+
+box-shadow:
+0 0 30px rgba(255,255,255,.5);
+
+
+animation:slideUp 1.5s;
+
+
+}
+
+
+
+
+/* Letter */
+
+
+.letter{
+
+
+background:rgb(230, 38, 96);
+font-family:"Dancing Script", cursive;
+padding:35px;
+border-radius:30px;
+font-size:18px;
+line-height:1.8;
+box-shadow:
+0 0 30px rgba(255,0,100,.3);
+animation:slideUp 2s;
+}
+
+
+
+.love-page{
+
+position:relative;
+
+z-index:2;
+
+}
+
+/* =====================
+   Valentine Rain Effect
+===================== */
+
+
+.rain{
+
+position:fixed;
+
+top:0;
+left:0;
+
+width:100%;
+height:100%;
+
+overflow:hidden;
+
+pointer-events:none;
+
+z-index:0;
+
+}
+
+
+
+.rain span{
+
+position:absolute;
+
+top:-50px;
+
+font-size:35px;
+
+animation:rainFall linear infinite;
+
+opacity:.8;
+
+}
+
+
+
+
+/* Different positions */
+
+.rain span:nth-child(1){
+
+left:5%;
+
+animation-duration:8s;
+
+}
+
+
+.rain span:nth-child(2){
+
+left:15%;
+
+animation-duration:10s;
+
+animation-delay:2s;
+
+}
+
+
+.rain span:nth-child(3){
+
+left:30%;
+
+animation-duration:7s;
+
+animation-delay:1s;
+
+}
+
+
+
+.rain span:nth-child(4){
+
+left:45%;
+
+animation-duration:12s;
+
+animation-delay:3s;
+
+}
+
+
+
+.rain span:nth-child(5){
+
+left:60%;
+
+animation-duration:9s;
+
+animation-delay:1.5s;
+
+}
+
+
+
+.rain span:nth-child(6){
+
+left:70%;
+
+animation-duration:11s;
+
+animation-delay:4s;
+
+}
+
+
+
+.rain span:nth-child(7){
+
+left:80%;
+
+animation-duration:8s;
+
+animation-delay:2s;
+
+}
+
+
+
+.rain span:nth-child(8){
+
+left:90%;
+
+animation-duration:10s;
+
+animation-delay:3s;
+
+}
+
+
+
+.rain span:nth-child(9){
+
+left:25%;
+
+animation-duration:9s;
+
+animation-delay:5s;
+
+}
+
+
+
+.rain span:nth-child(10){
+
+left:50%;
+
+animation-duration:13s;
+
+animation-delay:2s;
+
+}
+
+
+
+
+
+@keyframes rainFall{
+
+
+0%{
+
+transform:translateY(-100px) rotate(0deg);
+
+opacity:0;
+
+}
+
+
+
+20%{
+
+opacity:1;
+
+}
+
+
+
+100%{
+
+transform:translateY(110vh) rotate(360deg);
+
+opacity:0;
+
+}
+
+
+}
+
+
+/* =====================
+   ANIMATIONS
+===================== */
+
+
+@keyframes fadeIn{
+
+
+from{
+
+opacity:0;
+
+}
+
+
+to{
+
+opacity:1;
+
+}
+
+
+}
+
+
+
+@keyframes zoomIn{
+
+
+from{
+
+transform:scale(.5);
+
+opacity:0;
+
+}
+
+
+to{
+
+transform:scale(1);
+
+opacity:1;
+
+}
+
+
+}
+
+
+
+
+@keyframes slideUp{
+
+
+from{
+
+transform:translateY(80px);
+
+opacity:0;
+
+}
+
+
+to{
+
+transform:translateY(0);
+
+opacity:1;
+
+
+}
+
+
+}
+
+
+
+
+
+@keyframes heartbeat{
+
+
+0%{
+
+transform:scale(1);
+
+}
+
+
+25%{
+
+transform:scale(1.1);
+
+}
+
+
+50%{
+
+transform:scale(1);
+
+}
+
+
+75%{
+
+transform:scale(1.1);
+
+}
+
+
+100%{
+
+transform:scale(1);
+
+}
+
+
+}
+
+.sticker{
+
+    position:absolute;
+
+    font-size:40px;
+
+    z-index:5;
+
+    animation:stickerFloat 3s infinite alternate;
+
+}
+
+
+
+/* Random locations */
+
+
+.s1{
+
+    top:5%;
+
+    left:8%;
+
+    transform:rotate(-20deg);
+
+}
+
+
+
+.s2{
+
+    top:15%;
+
+    right:5%;
+
+    transform:rotate(15deg);
+
+}
+
+
+
+.s3{
+
+    bottom:15%;
+
+    left:5%;
+
+    transform:rotate(25deg);
+
+}
+
+
+
+.s4{
+
+    bottom:5%;
+
+    right:10%;
+
+    transform:rotate(-15deg);
+
+}
+
+
+
+.s5{
+
+    top:45%;
+
+    left:0%;
+
+    transform:rotate(-30deg);
+
+}
+
+
+
+.s6{
+
+    top:55%;
+
+    right:0%;
+
+    transform:rotate(20deg);
+
+}
+
+
+
+
+
+@keyframes stickerFloat{
+
+
+from{
+
+transform:translateY(0) rotate(0deg);
+
+}
+
+
+to{
+
+transform:translateY(-8px) rotate(10deg);
+
+}
+
+
+}
+
+
+@keyframes fall{
+
+
+0%{
+
+transform:translateY(-100px);
+
+}
+
+
+100%{
+
+transform:translateY(100vh);
+
+}
+
+
+
+}
+
+@media (max-width:768px){
+
+    .question-page,
+    .love-page{
+
+        background-attachment:scroll;
+
+    }
+
+}
